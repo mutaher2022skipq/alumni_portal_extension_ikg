@@ -1,0 +1,19 @@
+{
+  "name": "ikGhar - Home Food Sharing",
+  "short_name": "ikGhar",
+  "description": "Share home-cooked meals with your neighbors. A hyper-local food marketplace for Pakistani communities.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#059669",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["food", "lifestyle", "community"]
+}
