@@ -21,6 +21,9 @@ frontend/android/app/build/
 frontend/android/capacitor-cordova-android-plugins/
 frontend/android/CordovaLib/
 
+# Pre-built APK for download (built manually, not tracked in git)
+frontend/public/apk/
+
 # OS
 .DS_Store
 Thumbs.db

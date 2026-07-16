@@ -276,13 +276,18 @@ export default function IkgharLanding() {
               Get notified the moment something good is ready near you.
             </p>
             <div className="flex flex-wrap gap-4">
-              <button className="btn-primary flex items-center gap-3 px-5 py-3 rounded-xl" style={{ background: "#21102B", border: "1px solid #91008D55", cursor: 'pointer' }}>
+              <a
+                href="/apk/ikghar.apk"
+                download="ikghar.apk"
+                className="btn-primary flex items-center gap-3 px-5 py-3 rounded-xl"
+                style={{ background: "#21102B", border: "1px solid #91008D55", textDecoration: 'none' }}
+              >
                 <Smartphone size={20} color="#00E0BA" />
                 <div className="text-left">
                   <div className="text-[10px]" style={{ color: "#8A7B96" }}>Download for</div>
                   <div className="text-sm font-medium" style={{ color: "#F5EFFA" }}>Android</div>
                 </div>
-              </button>
+              </a>
               <button
                 onClick={() => navigate('/feed')}
                 className="btn-primary flex items-center gap-3 px-5 py-3 rounded-xl"
