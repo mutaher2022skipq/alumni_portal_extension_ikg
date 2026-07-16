@@ -32,6 +32,10 @@ class OrderSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ['total_price', 'pricing_mode', 'distance_km', 'status', 'created_at', 'updated_at']
 
+    def create(self, validated_data):
+        validated_data.pop('radius', None)
+        return super().create(validated_data)
+
     def validate(self, attrs):
         meal = attrs.get('meal')
         quantity = attrs.get('quantity', 1)

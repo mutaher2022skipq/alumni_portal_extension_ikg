@@ -5,6 +5,12 @@ from users.serializers import CustomUserSerializer
 
 class MealSerializer(serializers.ModelSerializer):
     chef = CustomUserSerializer(read_only=True)
+    image = serializers.SerializerMethodField()
+
+    def get_image(self, obj):
+        if obj.image:
+            return obj.image.url
+        return None
 
     class Meta:
         model = Meal
