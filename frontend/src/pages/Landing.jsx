@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ArrowRight, Utensils, Repeat, Wallet, MapPin, Clock, Star, Smartphone, Globe } from "lucide-react";
 import api from '../services/api'
 import useOrders from '../hooks/useOrders'
+import useAuthStore from '../stores/authStore'
 
 const listings = [
   { title: "Daal Chawal Thali", cook: "Rukhsana's Kitchen", area: "Gulberg", time: "Ready in 20 min", price: "Rs 280", type: "cash" },
@@ -49,6 +50,7 @@ function StepCard({ n, title, body }) {
 
 export default function IkgharLanding() {
   const navigate = useNavigate()
+  const { isAuthenticated } = useAuthStore()
   const { placeOrder } = useOrders()
   const [tab, setTab] = useState("cash");
   const [meals, setMeals] = useState([])
@@ -60,6 +62,7 @@ export default function IkgharLanding() {
   }, [])
 
   const handleReserve = async (mealId) => {
+    if (!isAuthenticated) { navigate('/login'); return }
     const result = await placeOrder(mealId, 1, 'SELF_PICKUP', null)
     if (result === true) navigate('/orders')
   }
