@@ -94,27 +94,29 @@ export default function IkgharLanding() {
             <a href="#how" className="hover:text-white transition-colors">How it works</a>
             <a href="#app" className="hover:text-white transition-colors">Get the app</a>
           </div>
-          <button
+            <button
             onClick={() => navigate('/login')}
-            className="btn-primary text-sm font-medium px-5 py-2 rounded-full"
-            style={{ background: "#00E0BA", color: "#0A2E27", cursor: 'pointer', border: 'none' }}
+            className="btn-primary text-sm font-medium px-5 py-2.5 rounded-full"
+            style={{ background: "#00E0BA", color: "#0A2E27", cursor: 'pointer', border: 'none', minHeight: 44 }}
           >
             Sign in
           </button>
         </div>
       </nav>
 
-      {/* HERO */}
-      <header style={{ background: "#150A1C" }} className="relative overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full" style={{ background: "radial-gradient(circle, #91008D55 0%, transparent 70%)" }} />
-        <div className="absolute bottom-0 left-1/4 w-64 h-64 rounded-full" style={{ background: "radial-gradient(circle, #FF348322 0%, transparent 70%)" }} />
-        <div className="max-w-6xl mx-auto px-6 pt-16 pb-24 grid md:grid-cols-2 gap-12 items-center relative z-10">
+      {/* HERO — overflow-hidden on a wrapper around the glows only, not the header itself */}
+      <header style={{ background: "#150A1C" }} className="relative">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full" style={{ background: "radial-gradient(circle, #91008D55 0%, transparent 70%)" }} />
+          <div className="absolute bottom-0 left-1/4 w-64 h-64 rounded-full" style={{ background: "radial-gradient(circle, #FF348322 0%, transparent 70%)" }} />
+        </div>
+        <div className="max-w-6xl mx-auto px-6 pt-16 pb-24 md:py-24 grid md:grid-cols-2 gap-8 md:gap-12 items-center relative z-10">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full mb-6" style={{ background: "#21102B", color: "#7EE8D4", border: "1px solid #00E0BA33" }}>
               <span className="w-1.5 h-1.5 rounded-full" style={{ background: "#00E0BA" }} />
               Home kitchens near you, live now
             </div>
-            <h1 className="voice leading-[1.08] mb-6" style={{ fontSize: "clamp(2.4rem, 5vw, 3.4rem)", color: "#F5EFFA", fontWeight: 600 }}>
+            <h1 className="voice leading-[1.08] mb-6" style={{ fontSize: "clamp(2rem, 5vw, 3.4rem)", color: "#F5EFFA", fontWeight: 600 }}>
               Someone nearby<br />is cooking dinner<br />for two.
             </h1>
             <p className="text-base leading-relaxed mb-8 max-w-md" style={{ color: "#C9B8D6" }}>
@@ -122,29 +124,29 @@ export default function IkgharLanding() {
               made with care than order the usual. Pay cash, spend credits, or
               swap a dish for a dish.
             </p>
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <button
                 onClick={() => document.getElementById('browse')?.scrollIntoView({ behavior: 'smooth' })}
                 className="btn-primary flex items-center gap-2 px-6 py-3.5 rounded-full font-medium"
-                style={{ background: "#00E0BA", color: "#0A2E27", cursor: 'pointer', border: 'none' }}
+                style={{ background: "#00E0BA", color: "#0A2E27", cursor: 'pointer', border: 'none', minHeight: 48 }}
               >
                 Browse today's meals <ArrowRight size={16} />
               </button>
               <button
                 onClick={() => navigate('/login')}
                 className="btn-primary flex items-center gap-2 px-6 py-3.5 rounded-full font-medium border"
-                style={{ border: "1px solid #FF3483", color: "#F5EFFA", cursor: 'pointer', background: 'transparent' }}
+                style={{ border: "1px solid #FF3483", color: "#F5EFFA", cursor: 'pointer', background: 'transparent', minHeight: 48 }}
               >
                 Start cooking <Utensils size={15} />
               </button>
             </div>
-            <div className="flex items-center gap-6 mt-10 text-sm" style={{ color: "#8A7B96" }}>
+            <div className="flex items-center gap-6 mt-8 md:mt-10 text-sm" style={{ color: "#8A7B96" }}>
               <div><span className="font-semibold" style={{ color: "#FFCF00" }}>1,200+</span> home kitchens</div>
               <div><span className="font-semibold" style={{ color: "#FFCF00" }}>4.8</span> average rating</div>
             </div>
           </div>
-          <div className="hidden md:flex justify-center relative">
-            <TiffinMark className="w-48 relative z-10" />
+          <div className="hidden md:flex items-center justify-center p-4">
+            <TiffinMark className="w-56 md:w-64 relative" />
           </div>
         </div>
       </header>
@@ -194,8 +196,8 @@ export default function IkgharLanding() {
                     <span className="font-semibold text-sm" style={{ color: "#150A1C" }}>{price}</span>
                     <button
                       onClick={() => mealId ? handleReserve(mealId) : navigate('/login')}
-                      className="text-xs font-medium px-3 py-1.5 rounded-full"
-                      style={{ background: "#150A1C", color: "#F5EFFA", cursor: 'pointer', border: 'none' }}
+                      className="text-xs font-medium px-4 py-2 rounded-full"
+                      style={{ background: "#150A1C", color: "#F5EFFA", cursor: 'pointer', border: 'none', minHeight: 44 }}
                     >
                       Reserve
                     </button>
@@ -215,7 +217,7 @@ export default function IkgharLanding() {
             Choose however you'd rather pay — nothing about a home-cooked meal should feel rigid.
           </p>
 
-          <div className="flex gap-3 mb-10">
+          <div className="flex flex-wrap gap-2 sm:gap-3 mb-10">
             {[
               { id: "cash", label: "Pay cash", icon: Wallet, color: "#00E0BA" },
               { id: "credit", label: "Spend credits", icon: Star, color: "#FF3483" },
@@ -224,12 +226,13 @@ export default function IkgharLanding() {
               <button
                 key={id}
                 onClick={() => setTab(id)}
-                className="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium"
+                className="tab-btn flex items-center gap-2 px-4 sm:px-5 py-3 rounded-full text-sm font-medium"
                 style={{
                   background: tab === id ? "#150A1C" : "transparent",
                   color: tab === id ? color : "#6B5B78",
                   border: tab === id ? "none" : "1px solid #D5C2DC",
                   cursor: 'pointer',
+                  minHeight: 44,
                 }}
               >
                 <Icon size={14} /> {label}
@@ -264,9 +267,11 @@ export default function IkgharLanding() {
       </section>
 
       {/* APP CTA */}
-      <section id="app" style={{ background: "#150A1C" }} className="py-20 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 rounded-full" style={{ background: "radial-gradient(circle, #FFCF0022 0%, transparent 70%)" }} />
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+      <section id="app" style={{ background: "#150A1C" }} className="py-20 relative">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-0 right-0 w-80 h-80 rounded-full" style={{ background: "radial-gradient(circle, #FFCF0022 0%, transparent 70%)" }} />
+        </div>
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 md:gap-12 items-center relative z-10">
           <div>
             <h2 className="voice mb-4" style={{ fontSize: "2rem", color: "#F5EFFA" }}>
               Carry the kitchen<br />in your pocket.
@@ -291,7 +296,7 @@ export default function IkgharLanding() {
               <button
                 onClick={() => navigate('/feed')}
                 className="btn-primary flex items-center gap-3 px-5 py-3 rounded-xl"
-                style={{ background: "#21102B", border: "1px solid #91008D55", cursor: 'pointer' }}
+                style={{ background: "#21102B", border: "1px solid #91008D55", cursor: 'pointer', minHeight: 48 }}
               >
                 <Globe size={20} color="#FF3483" />
                 <div className="text-left">
